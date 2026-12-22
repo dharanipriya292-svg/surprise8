@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>26 Little Things About Madam ♡</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #fff1f4, #f9e9ff, #fff8ed);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+    color: #594454;
+}
+
+.background-doodles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.float {
+    position: absolute;
+    font-size: 26px;
+    opacity: .4;
+    animation: float 6s ease-in-out infinite;
+}
+
+.float:nth-child(1) { top: 10%; left: 8%; }
+.float:nth-child(2) { top: 20%; right: 10%; animation-delay: 1s; }
+.float:nth-child(3) { bottom: 15%; left: 12%; animation-delay: 2s; }
+.float:nth-child(4) { bottom: 12%; right: 12%; animation-delay: 3s; }
+.float:nth-child(5) { top: 50%; left: 3%; animation-delay: 1.5s; }
+.float:nth-child(6) { top: 55%; right: 4%; animation-delay: 2.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-8deg); }
+    50% { transform: translateY(-18px) rotate(12deg); }
+}
+
+.container {
+    width: 100%;
+    max-width: 540px;
+    background: rgba(255,255,255,.88);
+    border: 2px solid white;
+    border-radius: 28px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(143,91,133,.13);
+    position: relative;
+    z-index: 1;
+}
+
+.small-heading {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #bd83a9;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: clamp(26px, 6vw, 36px);
+    color: #a65f8a;
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #987b90;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+.heart-line {
+    color: #df92b6;
+    letter-spacing: 8px;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.counter {
+    font-size: 13px;
+    color: #a57999;
+    margin-bottom: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.progress {
+    width: 100%;
+    height: 7px;
+    background: #f5e5ef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #e9a4c4, #b98bd6);
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.message-card {
+    display: none;
+    background: #fff8fb;
+    border: 1px dashed #e5a9c6;
+    border-radius: 22px;
+    padding: 30px 20px;
+    min-height: 270px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.message-card.show {
+    display: flex;
+    animation: popIn .65s cubic-bezier(.2,1.5,.5,1);
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(.65) translateY(25px) rotate(-3deg);
+    }
+    70% {
+        transform: scale(1.04) rotate(1deg);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+.doodle {
+    width: 115px;
+    height: 115px;
+    border: 2px solid #f0bfd4;
+    border-radius: 50%;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 58px;
+    margin-bottom: 22px;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(204,141,174,.12);
+}
+
+.doodle::before {
+    content: "✦";
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    color: #dfa3c2;
+    font-size: 25px;
+    animation: sparkle 2s infinite;
+}
+
+.doodle::after {
+    content: "♡";
+    position: absolute;
+    bottom: -9px;
+    left: -12px;
+    color: #dc91b6;
+    font-size: 26px;
+}
+
+@keyframes sparkle {
+    50% { transform: rotate(30deg) scale(1.3); }
+}
+
+.message-number {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #c38ba9;
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.message {
+    font-size: 21px;
+    line-height: 1.6;
+    color: #78536c;
+    font-weight: bold;
+    max-width: 400px;
+}
+
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.next-btn {
+    margin-top: 25px;
+    padding: 15px 28px;
+    background: linear-gradient(135deg, #e7a5c5, #bd91d7);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 50px;
+    box-shadow: 0 7px 18px rgba(193,135,180,.25);
+    transition: .25s;
+}
+
+.next-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(193,135,180,.35);
+}
+
+.next-btn:active {
+    transform: scale(.96);
+}
+
+.final-screen {
+    display: none;
+}
+
+.final-screen.show {
+    display: block;
+    animation: popIn .8s ease;
+}
+
+.final-doodle {
+    font-size: 68px;
+    margin: 22px 0;
+    animation: float 3s infinite;
+}
+
+.final-screen h2 {
+    color: #ae6794;
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.final-screen p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #84667d;
+}
+
+.more-box {
+    margin: 25px 0;
+    padding: 22px 15px;
+    background: #fff3f8;
+    border: 1px dashed #e5a9c6;
+    border-radius: 18px;
+}
+
+.more-box h2 {
+    font-size: 27px;
+    color: #b16d96;
+}
+
+.more-box p {
+    margin-top: 12px;
+}
+
+.footer {
+    margin-top: 25px;
+    font-size: 11px;
+    color: #c18ba9;
+    letter-spacing: 1px;
+}
+
+@media(max-width: 450px) {
+    .container {
+        padding: 28px 17px;
+    }
+
+    .message {
+        font-size: 19px;
+    }
+
+    .message-card {
+        min-height: 250px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-doodles">
+    <span class="float">♡</span>
+    <span class="float">✿</span>
+    <span class="float">☆</span>
+    <span class="float">♡</span>
+    <span class="float">✧</span>
+    <span class="float">🌷</span>
+</div>
+
+<div class="container">
+
+    <!-- OPENING SCREEN -->
+
+    <div id="mainScreen">
+
+        <div class="small-heading">
+            A LITTLE COLLECTION OF LOVE
+        </div>
+
+        <h1>
+            26 Little Things<br>
+            About Our Bujji Madam ♡
+        </h1>
+
+        <p class="subtitle">
+            Because one message could never be enough<br>
+            to describe someone like you.
+        </p>
+
+        <div class="heart-line">♡ ✿ ♡</div>
+
+        <div class="counter" id="counter">
+            READY FOR 26 LITTLE REVEALS?
+        </div>
+
+        <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <!-- MESSAGE CARD -->
+
+        <div class="message-card" id="messageCard">
+
+            <div class="doodle" id="doodle">🎀</div>
+
+            <div class="message-number" id="messageNumber">
+                LITTLE THING 01
+            </div>
+
+            <div class="message" id="messageText"></div>
+
+        </div>
+
+        <button class="next-btn" id="nextButton"
+                onclick="nextMessage()">
+            Let's Begin, Madam! ♡
+        </button>
+
+    </div>
+
+
+    <!-- FINAL SCREEN -->
+
+    <div class="final-screen" id="finalScreen">
+
+        <div class="small-heading">
+            26 LITTLE THINGS REVEALED ♡
+        </div>
+
+        <div class="final-doodle">👑💗</div>
+
+        <h2>That's Our Madam!</h2>
+
+        <p>
+            26 little things, but a million reasons to adore you.<br><br>
+
+            Your caring heart, your little tantrums,
+            your beautiful smile, your madness
+            and everything in between...<br><br>
+
+            We wouldn't change a single thing
+            about the person you are.<br><br>
+
+            Stay exactly the way you are,
+            our favourite human. ♡
+        </p>
+
+        <div class="final-doodle">🎂</div>
+
+        <h2>Advance Happy Birthday, Madammm!</h2>
+
+        <div class="more-box">
+
+            <h2>18 MORE TO GO! ✨</h2>
+
+            <p>
+                You thought this was the end?<br>
+                Not even close, Madam! 😂<br><br>
+
+                There are 18 more little surprises
+                waiting for you.<br><br>
+
+                So hold on tight... this birthday story
+                isn't over yet! ♡
+            </p>
+
+        </div>
+
+        <div class="final-doodle">🫶🏻</div>
+
+        <p><b>LOVE YOU LOADS! ❤️</b></p>
+
+    </div>
+
+    <div class="footer">
+        MADE WITH LOTS OF LOVE FOR OUR MADAM ♡
+    </div>
+
+</div>
+
+
+<script>
+
+// EXACTLY 26 MESSAGES
+
+const messages = [
+
+    {
+        text: "A whole different level of unpredictable.",
+        doodle: "⚡"
+    },
+
+    {
+        text: "Too adorable to be taken seriously sometimes.",
+        doodle: "🧸"
+    },
+
+    {
+        text: "Sometimes stubbornness is her superpower.",
+        doodle: "👑"
+    },
+
+    {
+        text: "Has her own rules and absolutely follows them.",
+        doodle: "📜"
+    },
+
+    {
+        text: "Innocent face, suspicious activities.",
+        doodle: "🕵️"
+    },
+
+    {
+        text: "A tiny bit of chaos wrapped in cuteness.",
+        doodle: "🌀"
+    },
+
+    {
+        text: "Has a heart that deserves all the happiness in the world.",
+        doodle: "🤍"
+    },
+
+    {
+        text: "Turns even the simplest moments into special memories.",
+        doodle: "✨"
+    },
+
+    {
+        text: "Carries a little sunshine wherever she goes.",
+        doodle: "☀️"
+    },
+
+    {
+        text: "A little madness, a lot of charm, and entirely her own vibe.",
+        doodle: "🦋"
+    },
+
+    {
+        text: "Deserves more love than she will ever know.",
+        doodle: "💗"
+    },
+
+    {
+        text: "One of a kind, impossible to replace.",
+        doodle: "👸"
+    },
+
+    {
+        text: "The best thing about her? She is simply OUR MADAM.",
+        doodle: "❤️"
+    },
+
+    {
+        text: "The caring soul who notices even the little things.",
+        doodle: "🤍"
+    },
+
+    {
+        text: "Sincere in everything she does, always.",
+        doodle: "🌷"
+    },
+
+    {
+        text: "A little too much kopam… Ammoru Thalli mode activated!",
+        doodle: "🔥"
+    },
+
+    {
+        text: "Officially certified Pichi Madam. No cure needed.",
+        doodle: "🤭"
+    },
+
+    {
+        text: "A pure heart hidden behind all that drama.",
+        doodle: "💖"
+    },
+
+    {
+        text: "Gorgeous without even trying.",
+        doodle: "✨"
+    },
+
+    {
+        text: "That beautiful smile deserves its own fan club.",
+        doodle: "😊"
+    },
+
+    {
+        text: "Simple, elegant and effortlessly graceful.",
+        doodle: "🎀"
+    },
+
+    {
+        text: "The kind of person who is impossible not to love.",
+        doodle: "💕"
+    },
+
+    {
+        text: "A genuinely kind-hearted soul.",
+        doodle: "🦋"
+    },
+
+    {
+        text: "A grown-up by age, but forever our little kid.",
+        doodle: "🧸"
+    },
+
+    {
+        text: "Sweet one minute, full-on Deyyam the next.",
+        doodle: "😈"
+    },
+
+    {
+        text: "Our permanent quality tester — nothing escapes her inspection!",
+        doodle: "🔍"
+    }
+
+];
+
+
+// MESSAGE REVEAL LOGIC
+
+let current = -1;
+
+const card = document.getElementById("messageCard");
+const counter = document.getElementById("counter");
+const progressFill = document.getElementById("progressFill");
+const nextButton = document.getElementById("nextButton");
+const mainScreen = document.getElementById("mainScreen");
+const finalScreen = document.getElementById("finalScreen");
+
+function nextMessage() {
+
+    // First 26 clicks reveal the messages one by one
+
+    if (current < messages.length - 1) {
+
+        current++;
+
+        const item = messages[current];
+
+        // Restart pop animation
+
+        card.classList.remove("show");
+        void card.offsetWidth;
+
+        // Display message and doodle
+
+        document.getElementById("messageText").textContent =
+            item.text;
+
+        document.getElementById("doodle").textContent =
+            item.doodle;
+
+        document.getElementById("messageNumber").textContent =
+            "LITTLE THING " +
+            String(current + 1).padStart(2, "0");
+
+        // Update counter
+
+        counter.textContent =
+            String(current + 1).padStart(2, "0") +
+            " / 26 LITTLE THINGS";
+
+        // Update progress bar
+
+        progressFill.style.width =
+            ((current + 1) / 26 * 100) + "%";
+
+        // Show card with animation
+
+        card.classList.add("show");
+
+        // Button text
+
+        if (current === 0) {
+            nextButton.textContent =
+                "Reveal the next one ♡";
+        }
+
+        if (current === 25) {
+            nextButton.textContent =
+                "See what's waiting next! ♡";
+        }
+
+    }
+
+    // After all 26 messages, show final birthday screen
+
+    else {
+
+        mainScreen.style.display = "none";
+
+        finalScreen.classList.add("show");
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
